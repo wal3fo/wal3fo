@@ -1,5 +1,4 @@
-# Hi, I’m JABER 👋
-
+# Hi, I'm JABER 👋
 **Senior Laravel / PHP Full-Stack Engineer**  
 Building scalable, secure, and high-performance web platforms.
 
@@ -23,22 +22,13 @@ Building scalable, secure, and high-performance web platforms.
 
 ## About
 
-I design and build **production-grade backend systems** using Laravel and modern PHP, with a strong emphasis on **scalability, security, and long-term maintainability**.
+I'm a Senior Laravel / PHP Full-Stack Engineer with a focus on building **robust, production-grade backend systems** that are designed to last.
 
-My work focuses on **API platforms, complex business logic, system integrations, and performance-critical applications** deployed to cloud environments.
+With deep expertise in **Laravel, modern PHP, and API-first architecture**, I specialize in turning complex business requirements into clean, maintainable, and highly scalable solutions — from multi-tenant platforms and RBAC systems to event-driven integrations and performance-critical APIs.
 
-I enjoy solving **hard backend problems** and building systems that scale cleanly under real-world load.
+I bring a disciplined engineering mindset to every project: thoughtful system design, precise data modeling, and a relentless focus on **reliability under real-world load**. Whether it's architecting a greenfield platform or hardening an existing codebase, I write code that teams can trust and systems can depend on.
 
----
-
-## Current Projects
-
-- **Qimtek CRM** — Modular Laravel CRM with RBAC, optimized queries, domain-driven structure  
-- **Qimtek WhatsApp Integration** — Event-driven messaging automation using WhatsApp API & webhooks  
-- **Laravel reCAPTCHA Service** — Lightweight, reusable security package for bot mitigation  
-- **Internal API Platform** — Centralized auth, rate-limiting, caching, and service orchestration  
-
-> Some projects are private. Public repositories showcase architecture, patterns, and tooling.
+Beyond the code, I care deeply about **developer experience, long-term maintainability, and the invisible quality** that separates software that merely works from software that holds up.
 
 ---
 
@@ -71,8 +61,7 @@ I enjoy solving **hard backend problems** and building systems that scale cleanl
 
 ---
 
-## What I’m Doing
-
+## What I'm Doing
 - Architecting scalable Laravel backends  
 - Designing clean, maintainable API platforms  
 - Optimizing database and cache performance  
@@ -82,7 +71,6 @@ I enjoy solving **hard backend problems** and building systems that scale cleanl
 ---
 
 ## Connect
-
 - Instagram: https://instagram.com/wa.l3fo  
 - Email: dr.gineer@outlook.com  
 - PayPal: https://paypal.me/drgineer  
