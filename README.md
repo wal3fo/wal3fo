@@ -1,4 +1,3 @@
-# Hi, I'm JABER 👋
 **Senior Laravel / PHP Full-Stack Engineer**  
 Building scalable, secure, and high-performance web platforms.
 
