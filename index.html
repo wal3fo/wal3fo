@@ -190,14 +190,19 @@
 
     /* ── BUTTONS ── */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      min-height: 48px; padding: 0 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 12px;
       border-radius: var(--radius);
       font-family: var(--font);
-      font-size: 0.9rem; font-weight: 700;
+      font-size: 1.35rem;
+      font-weight: 700;
       letter-spacing: 0.03em;
       border: 1px solid transparent;
-      cursor: pointer; white-space: nowrap;
+      cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
     }
     .btn:hover { transform: translateY(-2px); }
@@ -532,11 +537,13 @@
 
     /* ── FOOTER ── */
     footer {
-      position: relative; z-index: 1;
+      position: relative;
+      z-index: 1;
       border-top: 1px solid var(--border);
-      padding: 30px 20px 48px;
+      padding: 20px 20px;
       text-align: center;
-      font-size: 0.74rem; color: var(--muted);
+      font-size: 1.35rem;
+      color: var(--muted);
     }
     footer a { color: var(--red-2); }
 
