@@ -2,9 +2,6 @@
 # Qimtek CRM - Robots.txt (2026 Hardened Version)
 # ==================================================
 
-User-agent: *
-Disallow: /
-
 # Block aggressive offline downloaders
 User-agent: HTTrack
 Disallow: /
