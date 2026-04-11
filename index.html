@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Senior Laravel / PHP Full-Stack Engineer — Building scalable, secure, and high-performance web platforms." />
+  <meta property="og:title" content="wal3fo — Senior Laravel / PHP Engineer" />
+  <meta property="og:description" content="Backend-first · API-driven · Performance & Scalability Focused" />
+  <meta property="og:type" content="website" />
+  <title>wal3fo — Senior Laravel / PHP Engineer</title>
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --bg-card:   #13161e;
+      --bg-hover:  #1a1e28;
+      --border:    #1f2435;
+      --accent:    #6c63ff;
+      --accent2:   #ff2d20;
+      --text:      #e2e8f0;
+      --muted:     #8891a4;
+      --radius:    12px;
+      --font:      'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── Typography ───────────────────────────────────────────── */
+    h1, h2, h3 { line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.1rem; }
+
+    /* ─── Layout helpers ───────────────────────────────────────── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section { padding: 5rem 0; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ─── Navigation ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── Hero ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse at center, rgba(108,99,255,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(108,99,255,.12);
+      border: 1px solid rgba(108,99,255,.25);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      color: #a78bfa;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: #6c63ff;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .hero-title {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .gradient {
+      background: linear-gradient(135deg, #fff 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title .accent-red {
+      color: var(--accent2);
+      -webkit-text-fill-color: var(--accent2);
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .25rem .85rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: .7rem 1.6rem;
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108,99,255,.35);
+    }
+
+    .btn-primary:hover { box-shadow: 0 6px 28px rgba(108,99,255,.5); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { background: var(--bg-card); }
+
+    /* ─── About ────────────────────────────────────────────────── */
+    #about .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: .25rem;
+    }
+
+    .about-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 260px; height: 260px;
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #a78bfa, var(--accent2));
+      z-index: 0;
+    }
+
+    .avatar-inner {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+
+    /* ─── Services ─────────────────────────────────────────────── */
+    #services { background: var(--bg-card); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(108,99,255,.5);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 { margin-bottom: .5rem; }
+
+    .service-card p {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: 1rem;
+    }
+
+    .service-tag {
+      background: rgba(108,99,255,.1);
+      border: 1px solid rgba(108,99,255,.2);
+      color: #a78bfa;
+      border-radius: 6px;
+      padding: .2rem .6rem;
+      font-size: .72rem;
+    }
+
+    /* ─── Tech Stack ───────────────────────────────────────────── */
+    #stack { }
+
+    .stack-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stack-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .stack-group-title {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .stack-items {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .stack-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+
+    .stack-item::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ─── Projects ─────────────────────────────────────────────── */
+    #projects { background: var(--bg-card); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(108,99,255,.5);
+      transform: translateY(-3px);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lang-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .project-desc {
+      font-size: .875rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: auto;
+      transition: gap .2s;
+    }
+
+    .project-link:hover { gap: .6rem; }
+
+    /* ─── Contact ──────────────────────────────────────────────── */
+    #contact { text-align: center; }
+
+    #contact .sub {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      transition: border-color .2s, transform .2s;
+      min-width: 220px;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(108,99,255,.4);
+      transform: translateY(-2px);
+    }
+
+    .contact-icon { font-size: 1.4rem; }
+
+    .contact-label {
+      font-size: .7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .contact-value {
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    /* ─── Footer ───────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent); }
+
+    /* ─── Divider ──────────────────────────────────────────────── */
+    .divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #about .grid { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ──────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo">wal3fo</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="mailto:dr.gineer@outlook.com" class="btn btn-primary" style="padding:.45rem 1.1rem;font-size:.8rem;">
+        Hire Me
+      </a>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">Available for new projects</div>
+      <h1 class="hero-title">
+        <span class="gradient">Senior Laravel &amp;</span><br>
+        <span class="gradient">PHP Engineer</span>
+      </h1>
+      <p class="hero-sub">
+        Building scalable, secure, and high-performance web platforms.
+        Backend-first · API-driven · Production-grade.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">🧠 Backend-first</span>
+        <span class="pill">⚙️ API-driven</span>
+        <span class="pill">🚀 Scalability Focused</span>
+        <span class="pill">🔒 Security Minded</span>
+        <span class="pill">🐳 Docker &amp; Cloud Ready</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">See What I Offer</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── About ────────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="grid">
+        <div class="about-text">
+          <span class="section-label">About Me</span>
+          <div class="divider"></div>
+          <h2>Engineering software that survives production pressure</h2>
+          <p>
+            I'm a Senior Laravel / PHP Full-Stack Engineer with a focus on building
+            <strong>robust, production-grade backend systems</strong> designed to last.
+          </p>
+          <p>
+            With deep expertise in <strong>Laravel, modern PHP, and API-first architecture</strong>,
+            I specialize in turning complex business requirements into clean, maintainable,
+            and highly scalable solutions — from multi-tenant platforms and RBAC systems
+            to event-driven integrations and performance-critical APIs.
+          </p>
+          <p>
+            I bring a disciplined engineering mindset to every project: thoughtful system design,
+            precise data modeling, and a relentless focus on <strong>reliability under real-world load</strong>.
+            Whether it's architecting a greenfield platform or hardening an existing codebase,
+            I write code that teams can trust and systems can depend on.
+          </p>
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-number">12+</div>
+              <div class="stat-label">Technologies mastered</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">PHP<br>8.5+</div>
+              <div class="stat-label">Latest PHP stack</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Open-source tools built</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">Commitment to quality</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="avatar-ring">
+            <div class="avatar-inner">👨‍💻</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Services ────────────────────────────────────────────── -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label">What I Offer</span>
+      <div class="divider"></div>
+      <h2>Services for Your Business</h2>
+      <p style="color:var(--muted);max-width:620px;">
+        From architecture decisions to production deployments — I deliver end-to-end backend
+        solutions that scale with your business.
+      </p>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🏗️</div>
+          <h3>Custom Web Application Development</h3>
+          <p>
+            Full-cycle development of complex web platforms: SaaS products, internal tools,
+            dashboards, and admin panels — built with Laravel and modern PHP for long-term maintainability.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Laravel</span>
+            <span class="service-tag">PHP 8.5+</span>
+            <span class="service-tag">Livewire</span>
+            <span class="service-tag">SaaS</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔌</div>
+          <h3>API Design &amp; Integration</h3>
+          <p>
+            Design and build RESTful APIs from scratch, or integrate your platform with
+            third-party services such as WhatsApp Business, Microsoft Graph, Google APIs,
+            and payment gateways.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">REST API</span>
+            <span class="service-tag">WhatsApp API</span>
+            <span class="service-tag">OAuth 2.0</span>
+            <span class="service-tag">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Multi-Tenant Platform Architecture</h3>
+          <p>
+            Architect and build multi-tenant SaaS platforms with proper tenant isolation,
+            RBAC permission systems, and the data separation strategy that fits your model.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Multi-tenancy</span>
+            <span class="service-tag">RBAC</span>
+            <span class="service-tag">Policies</span>
+            <span class="service-tag">Guards</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Performance Optimization</h3>
+          <p>
+            Diagnose and resolve bottlenecks in slow applications: query optimization,
+            intelligent caching with Redis, background job strategies, and database tuning
+            for high-throughput environments.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Redis</span>
+            <span class="service-tag">PostgreSQL</span>
+            <span class="service-tag">Queues</span>
+            <span class="service-tag">Indexing</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🤖</div>
+          <h3>Automation &amp; Background Systems</h3>
+          <p>
+            Build reliable background processing pipelines — scheduled jobs, event-driven
+            workers, webhook handlers, and automated workflows that keep your business running
+            without manual intervention.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Queues</span>
+            <span class="service-tag">Events</span>
+            <span class="service-tag">Cron Jobs</span>
+            <span class="service-tag">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🐳</div>
+          <h3>DevOps &amp; Cloud Deployment</h3>
+          <p>
+            Containerize your application with Docker, set up CI/CD pipelines, and deploy
+            to AWS, Azure, or Heroku with proper environment management, CDN, and
+            Cloudflare edge optimization.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Docker</span>
+            <span class="service-tag">AWS</span>
+            <span class="service-tag">Azure</span>
+            <span class="service-tag">Cloudflare</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🗄️</div>
+          <h3>Database Architecture &amp; Migrations</h3>
+          <p>
+            Design robust, normalized data models. Optimize existing schemas, write
+            zero-downtime migrations, and implement concurrency control strategies
+            for mission-critical data.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">PostgreSQL</span>
+            <span class="service-tag">MySQL</span>
+            <span class="service-tag">Migrations</span>
+            <span class="service-tag">Indexing</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <h3>Code Review &amp; Technical Consulting</h3>
+          <p>
+            Audit existing codebases for security vulnerabilities, maintainability issues,
+            and performance anti-patterns. Provide actionable recommendations and a
+            clear roadmap to technical health.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Code Audit</span>
+            <span class="service-tag">Security</span>
+            <span class="service-tag">Architecture</span>
+            <span class="service-tag">Consulting</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Tech Stack ───────────────────────────────────────────── -->
+  <section id="stack">
+    <div class="container">
+      <span class="section-label">Tech Stack</span>
+      <div class="divider"></div>
+      <h2>Technologies &amp; Expertise</h2>
+
+      <div class="stack-groups">
+
+        <div class="stack-group">
+          <div class="stack-group-title">Backend Engineering</div>
+          <div class="stack-items">
+            <span class="stack-item">PHP 8.5+</span>
+            <span class="stack-item">Laravel 12</span>
+            <span class="stack-item">Livewire</span>
+            <span class="stack-item">Node.js / Express.js</span>
+            <span class="stack-item">RESTful &amp; API-first Architecture</span>
+            <span class="stack-item">Authentication &amp; RBAC</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-title">Databases &amp; Caching</div>
+          <div class="stack-items">
+            <span class="stack-item">PostgreSQL 18</span>
+            <span class="stack-item">MySQL</span>
+            <span class="stack-item">Redis (tags, locks, rate-limiting)</span>
+            <span class="stack-item">Query optimization &amp; indexing</span>
+            <span class="stack-item">Transactional integrity</span>
+            <span class="stack-item">Large dataset tuning</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-title">Integrations &amp; APIs</div>
+          <div class="stack-items">
+            <span class="stack-item">WhatsApp Business API</span>
+            <span class="stack-item">Microsoft Graph API</span>
+            <span class="stack-item">Google APIs</span>
+            <span class="stack-item">OAuth 2.0 / OpenID Connect</span>
+            <span class="stack-item">Webhook systems</span>
+            <span class="stack-item">Third-party service abstraction</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-title">DevOps &amp; Cloud</div>
+          <div class="stack-items">
+            <span class="stack-item">Docker</span>
+            <span class="stack-item">AWS / Azure / Heroku</span>
+            <span class="stack-item">Cloudflare (CDN, security headers)</span>
+            <span class="stack-item">CI/CD-ready application structure</span>
+            <span class="stack-item">JavaScript / TypeScript</span>
+            <span class="stack-item">Chrome Extension development</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Projects ─────────────────────────────────────────────── -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-label">Open Source</span>
+      <div class="divider"></div>
+      <h2>Selected Projects</h2>
+      <p style="color:var(--muted);max-width:580px;margin-bottom:.5rem;">
+        A few tools I've built and released publicly.
+      </p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>Phone-Country-Resolver</h3>
+            <span class="project-lang">
+              <span class="lang-dot" style="background:#4F5D95;"></span>PHP
+            </span>
+          </div>
+          <p class="project-desc">
+            A lightweight Laravel package that resolves country codes from phone numbers.
+            Supports E.164 format, validation rules, and batch resolution — perfect for
+            internationalized applications.
+          </p>
+          <a href="https://github.com/wal3fo/Phone-Country-Resolver" target="_blank" rel="noopener" class="project-link">
+            View on GitHub →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>QimteK-Webhook</h3>
+            <span class="project-lang">
+              <span class="lang-dot" style="background:#3178C6;"></span>TypeScript
+            </span>
+          </div>
+          <p class="project-desc">
+            A powerful, secure, and user-friendly webhook inspection and management tool.
+            Inspect, replay, and debug incoming webhooks in real time — built for
+            developer productivity.
+          </p>
+          <a href="https://github.com/wal3fo/QimteK-Webhook" target="_blank" rel="noopener" class="project-link">
+            View on GitHub →
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>Qim-reCaptcha-Solver</h3>
+            <span class="project-lang">
+              <span class="lang-dot" style="background:#F7DF1E;"></span>JavaScript
+            </span>
+          </div>
+          <p class="project-desc">
+            Automated Google reCAPTCHA v2 &amp; Cloudflare Turnstile solver — Chrome Extension
+            + Node.js/Playwright, audio-based, stealth-enabled, powered by Wit.ai.
+            Built for automation testing workflows.
+          </p>
+          <a href="https://github.com/wal3fo/Qim-reCaptcha-Solver" target="_blank" rel="noopener" class="project-link">
+            View on GitHub →
+          </a>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="https://github.com/wal3fo" target="_blank" rel="noopener" class="btn btn-ghost">
+          View All on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ──────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label">Let's Work Together</span>
+      <div class="divider" style="margin:0 auto 1.5rem;"></div>
+      <h2>Get In Touch</h2>
+      <p class="sub">
+        Have a project in mind? Looking for a senior backend engineer to join your team?
+        I'm open to new projects, contracts, and consulting engagements.
+      </p>
+
+      <div class="contact-cards">
+
+        <a href="mailto:dr.gineer@outlook.com" class="contact-card">
+          <span class="contact-icon">✉️</span>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">dr.gineer@outlook.com</div>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/wa.l3fo" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-icon">📸</span>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value">@wa.l3fo</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/wal3fo" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-icon">🐙</span>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value">github.com/wal3fo</div>
+          </div>
+        </a>
+
+        <a href="https://paypal.me/drgineer" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-icon">💳</span>
+          <div>
+            <div class="contact-label">PayPal</div>
+            <div class="contact-value">paypal.me/drgineer</div>
+          </div>
+        </a>
+
+      </div>
+
+      <a href="mailto:dr.gineer@outlook.com" class="btn btn-primary" style="font-size:1rem;padding:.9rem 2.5rem;">
+        Send Me a Message
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── Footer ───────────────────────────────────────────────── -->
+  <footer>
+    <p>
+      Built with ❤️ by <a href="https://github.com/wal3fo">wal3fo</a> ·
+      <a href="mailto:dr.gineer@outlook.com">dr.gineer@outlook.com</a>
+    </p>
+  </footer>
+
+  <!-- ─── Smooth scroll polyfill + micro interactions ─────────── -->
+  <script>
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--text)'
+              : '';
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
