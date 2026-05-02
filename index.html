@@ -486,6 +486,179 @@
       color: var(--red-2); margin-top: 14px; letter-spacing: 0.02em;
     }
 
+    /* ── CONCEPTS ── */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    /* Each card spans 2 of the 6 columns = 3 equal columns per row */
+    .concept-card { grid-column: span 2; }
+    /* Center the last 2 cards: shift them inward by 1 column each */
+    .concepts-grid .concept-card:nth-child(4) { grid-column: 2 / 4; }
+    .concepts-grid .concept-card:nth-child(5) { grid-column: 4 / 6; }
+
+    .concept-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .concept-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+    }
+
+    .concept-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .concept-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 2;
+      transition: transform 0.4s ease;
+    }
+    .concept-card:hover .concept-img img { transform: scale(1.04); }
+
+    /* Fallback shown when image is missing or fails to load */
+    .concept-img-fallback {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      padding: 20px;
+    }
+    .concept-img-fallback-label {
+      font-size: 0.78rem; font-weight: 700;
+      color: rgba(255,255,255,0.45); letter-spacing: 0.06em;
+      text-align: center;
+    }
+    .concept-img-fallback-hint {
+      font-size: 0.64rem; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.2); text-transform: uppercase;
+    }
+
+    .concept-body {
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; flex: 1;
+    }
+    .concept-body h3 { font-size: 0.95rem; margin-bottom: 0; }
+
+    .concept-labels { display: flex; flex-wrap: wrap; gap: 6px; }
+    .concept-label {
+      font-size: 0.62rem; padding: 3px 9px; border-radius: 2px;
+      font-weight: 700; letter-spacing: 0.04em;
+    }
+    .concept-label-cyan {
+      border: 1px solid rgba(0,184,217,0.25);
+      background: rgba(0,184,217,0.07);
+      color: var(--cyan);
+    }
+    .concept-label-muted {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted-hi);
+    }
+
+    .concept-desc {
+      font-size: 0.8rem; color: var(--muted-hi);
+      line-height: 1.65; flex: 1;
+    }
+
+    .concept-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 700; color: var(--red-2);
+      background: none; border: none; font-family: var(--font);
+      cursor: pointer; padding: 0; letter-spacing: 0.02em;
+      transition: color 0.2s; margin-top: 4px;
+    }
+    .concept-btn:hover { color: var(--text); }
+
+    /* ── CONCEPT MODAL ── */
+    .concept-modal-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(4, 6, 11, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .concept-modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .concept-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 900px; width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+    .concept-modal-overlay.open .concept-modal { transform: none; }
+
+    .concept-modal-header {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .concept-modal-header h3 { font-size: 0.88rem; }
+
+    .concept-modal-close {
+      background: none; border: none;
+      color: var(--muted); cursor: pointer;
+      font-size: 1rem; font-family: var(--font);
+      padding: 4px 8px; border-radius: var(--radius);
+      line-height: 1;
+      transition: color 0.2s, background 0.2s;
+    }
+    .concept-modal-close:hover { color: var(--text); background: var(--card); }
+
+    .concept-modal-body {
+      position: relative;
+      width: 100%; aspect-ratio: 16 / 9;
+      background: var(--bg-soft);
+    }
+    .concept-modal-body img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; display: block; z-index: 2;
+    }
+    .concept-modal-fallback {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+    }
+    .concept-modal-fallback-name {
+      font-size: 1rem; font-weight: 700;
+      color: rgba(255,255,255,0.5); letter-spacing: 0.04em;
+    }
+    .concept-modal-fallback-hint {
+      font-size: 0.68rem; letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.22); text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .concepts-grid { grid-template-columns: repeat(2, 1fr); }
+      .concept-card { grid-column: span 1; }
+      .concepts-grid .concept-card:nth-child(4),
+      .concepts-grid .concept-card:nth-child(5) { grid-column: span 1; }
+    }
+    @media (max-width: 760px) {
+      .concepts-grid { grid-template-columns: 1fr; }
+    }
+
     /* ── TESTIMONIALS ── */
     .testi { padding: 22px; min-height: 210px; }
     .testi-head {
@@ -593,6 +766,7 @@
       <li><a href="#services">capabilities</a></li>
       <li><a href="#stack">stack</a></li>
       <li><a href="#projects">projects</a></li>
+      <li><a href="#concepts">concepts</a></li>
       <li><a href="#testimonials">social_proof</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
@@ -951,6 +1125,178 @@
   </div>
 </section>
 
+<!-- ══ CONCEPTS ══ -->
+<section id="concepts">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">creative_concepts</div>
+        <h2>Creative Web Concepts</h2>
+      </div>
+      <p style="max-width:420px;">AI-assisted business website concept creations for different industries.</p>
+    </div>
+
+    <div class="concepts-grid reveal">
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CARD 1 — Beauty & Wellness
+           IMAGE PATH: /assets/images/concepts/beauty-concept.png
+           REPLACE: swap the src attribute below with the real image URL
+           ───────────────────────────────────────────────────────────── -->
+      <article class="card concept-card"
+               data-title="Beauty &amp; Wellness"
+               data-img="./assets/images/concepts/beauty-concept.png">
+        <div class="concept-img"
+             style="background: linear-gradient(135deg, #2d1a2e 0%, #6b1f6b 60%, #3d0a3d 100%);">
+          <!-- REPLACE src when real image is ready ↓ -->
+          <img src="./assets/images/concepts/beauty-concept.png"
+               alt="Beauty &amp; Wellness website concept mockup"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="concept-img-fallback">
+            <span class="concept-img-fallback-label">Beauty &amp; Wellness</span>
+            <span class="concept-img-fallback-hint">[ concept image ]</span>
+          </div>
+        </div>
+        <div class="concept-body">
+          <h3>Beauty &amp; Wellness</h3>
+          <div class="concept-labels">
+            <span class="concept-label concept-label-cyan">Concept Creation</span>
+            <span class="concept-label concept-label-muted">AI-Assisted Design Prototype</span>
+          </div>
+          <p class="concept-desc">A modern beauty studio website featuring online booking, service menus, treatment galleries, and a refined client loyalty experience.</p>
+          <button class="concept-btn" aria-label="Preview Beauty &amp; Wellness concept">View Concept →</button>
+        </div>
+      </article>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CARD 2 — Restaurant & Food
+           IMAGE PATH: /assets/images/concepts/restaurant-concept.png
+           REPLACE: swap the src attribute below with the real image URL
+           ───────────────────────────────────────────────────────────── -->
+      <article class="card concept-card"
+               data-title="Restaurant &amp; Food"
+               data-img="./assets/images/concepts/restaurant-concept.png">
+        <div class="concept-img"
+             style="background: linear-gradient(135deg, #2d1400 0%, #7a3800 60%, #4a2000 100%);">
+          <!-- REPLACE src when real image is ready ↓ -->
+          <img src="./assets/images/concepts/restaurant-concept.png"
+               alt="Restaurant &amp; Food website concept mockup"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="concept-img-fallback">
+            <span class="concept-img-fallback-label">Restaurant &amp; Food</span>
+            <span class="concept-img-fallback-hint">[ concept image ]</span>
+          </div>
+        </div>
+        <div class="concept-body">
+          <h3>Restaurant &amp; Food</h3>
+          <div class="concept-labels">
+            <span class="concept-label concept-label-cyan">Concept Creation</span>
+            <span class="concept-label concept-label-muted">AI-Assisted Design Prototype</span>
+          </div>
+          <p class="concept-desc">A full-featured restaurant website with digital menus, table reservations, online ordering flow, and a rich food photography showcase.</p>
+          <button class="concept-btn" aria-label="Preview Restaurant &amp; Food concept">View Concept →</button>
+        </div>
+      </article>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CARD 3 — Education & Private School
+           IMAGE PATH: /assets/images/concepts/education-concept.png
+           REPLACE: swap the src attribute below with the real image URL
+           ───────────────────────────────────────────────────────────── -->
+      <article class="card concept-card"
+               data-title="Education &amp; Private School"
+               data-img="./assets/images/concepts/education-concept.png">
+        <div class="concept-img"
+             style="background: linear-gradient(135deg, #0a1a2d 0%, #0d3d6b 60%, #061428 100%);">
+          <!-- REPLACE src when real image is ready ↓ -->
+          <img src="./assets/images/concepts/education-concept.png"
+               alt="Education &amp; Private School website concept mockup"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="concept-img-fallback">
+            <span class="concept-img-fallback-label">Education &amp; Private School</span>
+            <span class="concept-img-fallback-hint">[ concept image ]</span>
+          </div>
+        </div>
+        <div class="concept-body">
+          <h3>Education &amp; Private School</h3>
+          <div class="concept-labels">
+            <span class="concept-label concept-label-cyan">Concept Creation</span>
+            <span class="concept-label concept-label-muted">AI-Assisted Design Prototype</span>
+          </div>
+          <p class="concept-desc">A private school website concept with admissions info, curriculum overview, staff profiles, parent portal access, and event announcements.</p>
+          <button class="concept-btn" aria-label="Preview Education &amp; Private School concept">View Concept →</button>
+        </div>
+      </article>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CARD 4 — Logistics & Delivery
+           IMAGE PATH: /assets/images/concepts/logistics-concept.png
+           REPLACE: swap the src attribute below with the real image URL
+           ───────────────────────────────────────────────────────────── -->
+      <article class="card concept-card"
+               data-title="Logistics &amp; Delivery"
+               data-img="./assets/images/concepts/logistics-concept.png">
+        <div class="concept-img"
+             style="background: linear-gradient(135deg, #081e1e 0%, #0d4a4a 60%, #052020 100%);">
+          <!-- REPLACE src when real image is ready ↓ -->
+          <img src="./assets/images/concepts/logistics-concept.png"
+               alt="Logistics &amp; Delivery website concept mockup"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="concept-img-fallback">
+            <span class="concept-img-fallback-label">Logistics &amp; Delivery</span>
+            <span class="concept-img-fallback-hint">[ concept image ]</span>
+          </div>
+        </div>
+        <div class="concept-body">
+          <h3>Logistics &amp; Delivery</h3>
+          <div class="concept-labels">
+            <span class="concept-label concept-label-cyan">Concept Creation</span>
+            <span class="concept-label concept-label-muted">AI-Assisted Design Prototype</span>
+          </div>
+          <p class="concept-desc">A logistics company website featuring shipment tracking, service area maps, fleet overview, delivery pricing calculator, and partner integrations.</p>
+          <button class="concept-btn" aria-label="Preview Logistics &amp; Delivery concept">View Concept →</button>
+        </div>
+      </article>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CARD 5 — Gym & Fitness
+           IMAGE PATH: /assets/images/concepts/gym-concept.png
+           REPLACE: swap the src attribute below with the real image URL
+           ───────────────────────────────────────────────────────────── -->
+      <article class="card concept-card"
+               data-title="Gym &amp; Fitness"
+               data-img="./assets/images/concepts/gym-concept.png">
+        <div class="concept-img"
+             style="background: linear-gradient(135deg, #1a0808 0%, #6b1a1a 60%, #3d0808 100%);">
+          <!-- REPLACE src when real image is ready ↓ -->
+          <img src="./assets/images/concepts/gym-concept.png"
+               alt="Gym &amp; Fitness website concept mockup"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="concept-img-fallback">
+            <span class="concept-img-fallback-label">Gym &amp; Fitness</span>
+            <span class="concept-img-fallback-hint">[ concept image ]</span>
+          </div>
+        </div>
+        <div class="concept-body">
+          <h3>Gym &amp; Fitness</h3>
+          <div class="concept-labels">
+            <span class="concept-label concept-label-cyan">Concept Creation</span>
+            <span class="concept-label concept-label-muted">AI-Assisted Design Prototype</span>
+          </div>
+          <p class="concept-desc">A fitness center website with class schedules, membership plans, trainer profiles, transformation galleries, and an online sign-up flow.</p>
+          <button class="concept-btn" aria-label="Preview Gym &amp; Fitness concept">View Concept →</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <!-- ══ TESTIMONIALS ══ -->
 <section id="testimonials">
   <div class="container">
@@ -1055,8 +1401,73 @@
   <a href="mailto:dr.gineer@outlook.com">dr.gineer@outlook.com</a>
 </footer>
 
+<!-- ══ CONCEPT MODAL ══ -->
+<div class="concept-modal-overlay" id="conceptModal" role="dialog" aria-modal="true" aria-labelledby="conceptModalTitle">
+  <div class="concept-modal">
+    <div class="concept-modal-header">
+      <h3 id="conceptModalTitle">Concept Preview</h3>
+      <button class="concept-modal-close" id="conceptModalClose" aria-label="Close concept preview">✕</button>
+    </div>
+    <div class="concept-modal-body" id="conceptModalBody">
+      <!-- REPLACE: image src is set dynamically by JS from each card's data-img attribute -->
+      <img id="conceptModalImg" src="" alt="" loading="lazy">
+      <div class="concept-modal-fallback" id="conceptModalFallback">
+        <span class="concept-modal-fallback-name" id="conceptModalFallbackName"></span>
+        <span class="concept-modal-fallback-hint">[ image placeholder — replace with real mockup ]</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-  // Active nav highlight
+  // Concept modal
+  (function () {
+    const overlay    = document.getElementById('conceptModal');
+    const modalImg   = document.getElementById('conceptModalImg');
+    const modalTitle = document.getElementById('conceptModalTitle');
+    const fallback   = document.getElementById('conceptModalFallback');
+    const fallbackName = document.getElementById('conceptModalFallbackName');
+
+    function openModal(title, imgSrc, gradient) {
+      modalTitle.textContent     = title;
+      fallbackName.textContent   = title;
+      modalImg.alt               = title + ' concept preview';
+      // Apply matching gradient background from the card
+      const modalBody = document.getElementById('conceptModalBody');
+      if (gradient) modalBody.style.background = gradient;
+      // Reset state
+      modalImg.style.display     = '';
+      fallback.style.display     = '';
+      modalImg.src               = imgSrc;
+      modalImg.onload  = () => { fallback.style.display = 'none'; };
+      modalImg.onerror = () => { modalImg.style.display = 'none'; fallback.style.display = ''; };
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      // Clear src after transition to avoid stale load events
+      setTimeout(() => { if (!overlay.classList.contains('open')) modalImg.src = ''; }, 300);
+    }
+
+    document.querySelectorAll('.concept-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card     = btn.closest('.concept-card');
+        const imgEl    = card.querySelector('.concept-img');
+        const gradient = imgEl ? imgEl.style.background : '';
+        openModal(card.dataset.title, card.dataset.img, gradient);
+      });
+    });
+
+    document.getElementById('conceptModalClose').addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    });
+  })();
+
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".nav-links a");
 
