@@ -1422,25 +1422,27 @@
 <script>
   // Concept modal
   (function () {
-    const overlay    = document.getElementById('conceptModal');
-    const modalImg   = document.getElementById('conceptModalImg');
-    const modalTitle = document.getElementById('conceptModalTitle');
-    const fallback   = document.getElementById('conceptModalFallback');
+    const overlay      = document.getElementById('conceptModal');
+    const modalImg     = document.getElementById('conceptModalImg');
+    const modalBody    = document.getElementById('conceptModalBody');
+    const modalTitle   = document.getElementById('conceptModalTitle');
+    const fallback     = document.getElementById('conceptModalFallback');
     const fallbackName = document.getElementById('conceptModalFallbackName');
 
+    // Handle load/error once, outside openModal, to avoid repeated handler assignment
+    modalImg.addEventListener('load',  () => { fallback.style.display = 'none'; });
+    modalImg.addEventListener('error', () => { modalImg.style.display = 'none'; fallback.style.display = ''; });
+
     function openModal(title, imgSrc, gradient) {
-      modalTitle.textContent     = title;
-      fallbackName.textContent   = title;
-      modalImg.alt               = title + ' concept preview';
-      // Apply matching gradient background from the card
-      const modalBody = document.getElementById('conceptModalBody');
-      if (gradient) modalBody.style.background = gradient;
-      // Reset state
-      modalImg.style.display     = '';
-      fallback.style.display     = '';
-      modalImg.src               = imgSrc;
-      modalImg.onload  = () => { fallback.style.display = 'none'; };
-      modalImg.onerror = () => { modalImg.style.display = 'none'; fallback.style.display = ''; };
+      modalTitle.textContent   = title;
+      fallbackName.textContent = title;
+      modalImg.alt             = title + ' concept preview';
+      // Apply matching gradient background from the card; reset if none
+      modalBody.style.background = gradient || '';
+      // Reset visibility before setting new src
+      modalImg.style.display   = '';
+      fallback.style.display   = '';
+      modalImg.src             = imgSrc;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
