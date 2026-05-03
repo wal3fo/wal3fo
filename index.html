@@ -489,14 +489,9 @@
     /* ── CONCEPTS ── */
     .concepts-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
-    /* Each card spans 2 of the 6 columns = 3 equal columns per row */
-    .concept-card { grid-column: span 2; }
-    /* Center the last 2 cards: shift them inward by 1 column each */
-    .concepts-grid .concept-card:nth-child(4) { grid-column: 2 / 4; }
-    .concepts-grid .concept-card:nth-child(5) { grid-column: 4 / 6; }
 
     .concept-card {
       background: var(--card);
@@ -604,6 +599,8 @@
       box-shadow: var(--shadow);
       transform: translateY(20px) scale(0.97);
       transition: transform 0.25s ease;
+      max-height: 90vh;
+      display: flex; flex-direction: column;
     }
     .concept-modal-overlay.open .concept-modal { transform: none; }
 
@@ -626,19 +623,19 @@
     .concept-modal-close:hover { color: var(--text); background: var(--card); }
 
     .concept-modal-body {
-      position: relative;
-      width: 100%; aspect-ratio: 16 / 9;
+      width: 100%;
       background: var(--bg-soft);
+      overflow-y: auto;
+      flex: 1;
     }
     .concept-modal-body img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover; display: block; z-index: 2;
+      width: 100%; height: auto;
+      display: block; z-index: 2;
     }
     .concept-modal-fallback {
-      position: absolute; inset: 0; z-index: 1;
-      display: flex; flex-direction: column;
+      display: none; flex-direction: column;
       align-items: center; justify-content: center; gap: 10px;
+      min-height: 300px; padding: 40px;
     }
     .concept-modal-fallback-name {
       font-size: 1rem; font-weight: 700;
@@ -651,9 +648,6 @@
 
     @media (max-width: 900px) {
       .concepts-grid { grid-template-columns: repeat(2, 1fr); }
-      .concept-card { grid-column: span 1; }
-      .concepts-grid .concept-card:nth-child(4),
-      .concepts-grid .concept-card:nth-child(5) { grid-column: span 1; }
     }
     @media (max-width: 760px) {
       .concepts-grid { grid-template-columns: 1fr; }
@@ -1431,7 +1425,7 @@
 
     // Handle load/error once, outside openModal, to avoid repeated handler assignment
     modalImg.addEventListener('load',  () => { fallback.style.display = 'none'; });
-    modalImg.addEventListener('error', () => { modalImg.style.display = 'none'; fallback.style.display = ''; });
+    modalImg.addEventListener('error', () => { modalImg.style.display = 'none'; fallback.style.display = 'flex'; });
 
     function openModal(title, imgSrc, gradient) {
       modalTitle.textContent   = title;
