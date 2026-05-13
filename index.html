@@ -120,10 +120,33 @@
       padding-top: 64px;
       position: relative; z-index: 1;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
 
+    /* ─── HERO BG ILLUSTRATION ─── */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-bg svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ─── HERO GRID (two columns) ─── */
     .hero-inner {
       padding: 80px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
     }
 
     .hero-eyebrow {
@@ -140,12 +163,12 @@
     }
 
     .hero-headline {
-      font-size: clamp(3.5rem, 10vw, 8.5rem);
+      font-size: clamp(2.6rem, 5.5vw, 6rem);
       font-weight: 800;
       line-height: 0.92;
       letter-spacing: -0.04em;
       color: var(--text);
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       opacity: 0; animation: up 0.7s 0.2s ease forwards;
     }
     .hero-headline .accent { color: var(--red); }
@@ -153,17 +176,17 @@
     .hero-headline .line3 { display: block; color: var(--text2); }
 
     .hero-desc {
-      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-size: clamp(0.82rem, 1.2vw, 0.94rem);
       color: var(--text2);
-      max-width: 600px;
+      max-width: 520px;
       line-height: 1.85;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
       opacity: 0; animation: up 0.7s 0.3s ease forwards;
     }
 
     .hero-pills {
       display: flex; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
       opacity: 0; animation: up 0.7s 0.4s ease forwards;
     }
     .hero-pill {
@@ -197,8 +220,8 @@
 
     /* terminal */
     .hero-terminal {
-      margin-top: 64px; max-width: 700px;
-      opacity: 0; animation: up 0.8s 0.6s ease forwards;
+      opacity: 0; animation: up 0.8s 0.4s ease forwards;
+      width: 100%;
     }
 
     .term-bar {
@@ -213,7 +236,7 @@
     .term-title { flex: 1; text-align: center; font-size: 0.67rem; color: var(--text3); letter-spacing: 0.05em; }
 
     .term-body {
-      background: #050505;
+      background: rgba(5,5,5,0.92);
       border: 1px solid var(--border);
       border-radius: 0 0 var(--r) var(--r);
       padding: 20px 24px;
@@ -632,6 +655,10 @@
     @media (max-width: 1024px) {
       .services-grid, .stack-grid, .contact-channels { grid-template-columns: repeat(2,1fr); }
     }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-headline { font-size: clamp(3rem, 10vw, 5.5rem); }
+    }
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .hero-headline { font-size: clamp(2.8rem, 12vw, 5rem); }
@@ -672,57 +699,179 @@
 
 <!-- ══ HERO ══ -->
 <section id="hero">
+
+  <!-- ── BG ILLUSTRATION ── -->
+  <div class="hero-bg">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- red radial glow — right side -->
+        <radialGradient id="hg-red" cx="72%" cy="42%" r="48%">
+          <stop offset="0%" stop-color="#fb5130" stop-opacity="0.09"/>
+          <stop offset="100%" stop-color="#fb5130" stop-opacity="0"/>
+        </radialGradient>
+        <!-- cyan radial glow — left/bottom -->
+        <radialGradient id="hg-cyan" cx="18%" cy="72%" r="38%">
+          <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- ambient glows -->
+      <rect width="1440" height="900" fill="url(#hg-red)"/>
+      <rect width="1440" height="900" fill="url(#hg-cyan)"/>
+
+      <!-- faint structural grid — verticals -->
+      <g stroke="#1c1c1c" stroke-width="0.5" fill="none">
+        <line x1="360"  y1="0" x2="360"  y2="900"/>
+        <line x1="720"  y1="0" x2="720"  y2="900"/>
+        <line x1="1080" y1="0" x2="1080" y2="900"/>
+      </g>
+      <!-- faint structural grid — horizontals -->
+      <g stroke="#1a1a1a" stroke-width="0.5" fill="none">
+        <line x1="0" y1="225" x2="1440" y2="225"/>
+        <line x1="0" y1="450" x2="1440" y2="450"/>
+        <line x1="0" y1="675" x2="1440" y2="675"/>
+      </g>
+
+      <!-- perspective vanishing lines from bottom-center VP -->
+      <g stroke="#fb5130" stroke-opacity="0.035" stroke-width="0.8" fill="none">
+        <line x1="720" y1="900" x2="0"    y2="0"/>
+        <line x1="720" y1="900" x2="180"  y2="0"/>
+        <line x1="720" y1="900" x2="360"  y2="0"/>
+        <line x1="720" y1="900" x2="540"  y2="0"/>
+        <line x1="720" y1="900" x2="720"  y2="0"/>
+        <line x1="720" y1="900" x2="900"  y2="0"/>
+        <line x1="720" y1="900" x2="1080" y2="0"/>
+        <line x1="720" y1="900" x2="1260" y2="0"/>
+        <line x1="720" y1="900" x2="1440" y2="0"/>
+      </g>
+      <!-- horizontal scan lines for depth -->
+      <g stroke="#fb5130" stroke-opacity="0.03" stroke-width="0.6" fill="none">
+        <line x1="0" y1="900" x2="1440" y2="560"/>
+        <line x1="0" y1="900" x2="1440" y2="610"/>
+        <line x1="0" y1="900" x2="1440" y2="660"/>
+        <line x1="0" y1="900" x2="1440" y2="710"/>
+        <line x1="0" y1="900" x2="1440" y2="760"/>
+        <line x1="0" y1="900" x2="1440" y2="810"/>
+        <line x1="0" y1="900" x2="1440" y2="860"/>
+      </g>
+
+      <!-- dot accent grid -->
+      <g fill="#2a2a2a">
+        <circle cx="240"  cy="150" r="1.2"/><circle cx="480"  cy="150" r="1.2"/>
+        <circle cx="960"  cy="150" r="1.2"/><circle cx="1200" cy="150" r="1.2"/>
+        <circle cx="240"  cy="375" r="1.2"/><circle cx="480"  cy="375" r="1.2"/>
+        <circle cx="960"  cy="375" r="1.2"/><circle cx="1200" cy="375" r="1.2"/>
+        <circle cx="240"  cy="600" r="1.2"/><circle cx="480"  cy="600" r="1.2"/>
+        <circle cx="960"  cy="600" r="1.2"/><circle cx="1200" cy="600" r="1.2"/>
+        <circle cx="240"  cy="750" r="1.2"/><circle cx="480"  cy="750" r="1.2"/>
+        <circle cx="960"  cy="750" r="1.2"/><circle cx="1200" cy="750" r="1.2"/>
+      </g>
+
+      <!-- circuit trace — top right -->
+      <g stroke="#00d4ff" stroke-opacity="0.07" stroke-width="0.9" fill="none">
+        <polyline points="1100,30 1140,30 1140,80 1200,80 1200,50 1280,50"/>
+        <polyline points="1200,80 1200,140 1260,140 1260,100 1340,100"/>
+        <circle cx="1140" cy="30"  r="2.8" fill="#00d4ff" fill-opacity="0.12" stroke="none"/>
+        <circle cx="1200" cy="80"  r="2.8" fill="#00d4ff" fill-opacity="0.12" stroke="none"/>
+        <circle cx="1200" cy="140" r="2.8" fill="#00d4ff" fill-opacity="0.12" stroke="none"/>
+        <circle cx="1260" cy="140" r="2.8" fill="#00d4ff" fill-opacity="0.12" stroke="none"/>
+      </g>
+
+      <!-- circuit trace — bottom left -->
+      <g stroke="#00d4ff" stroke-opacity="0.055" stroke-width="0.9" fill="none">
+        <polyline points="60,820 100,820 100,770 160,770 160,810 220,810"/>
+        <polyline points="160,770 160,720 230,720 230,760 300,760"/>
+        <circle cx="100" cy="820" r="2.5" fill="#00d4ff" fill-opacity="0.1" stroke="none"/>
+        <circle cx="160" cy="770" r="2.5" fill="#00d4ff" fill-opacity="0.1" stroke="none"/>
+        <circle cx="230" cy="720" r="2.5" fill="#00d4ff" fill-opacity="0.1" stroke="none"/>
+      </g>
+
+      <!-- small floating rect nodes -->
+      <g fill="none" stroke="#fb5130" stroke-opacity="0.13" stroke-width="0.7">
+        <rect x="1020" y="55"  width="12" height="12" rx="1"/>
+        <rect x="1068" y="200" width="7"  height="7"  rx="1"/>
+        <rect x="1300" y="260" width="10" height="10" rx="1"/>
+        <rect x="90"   y="200" width="8"  height="8"  rx="1"/>
+        <rect x="180"  y="320" width="6"  height="6"  rx="1"/>
+        <rect x="50"   y="680" width="9"  height="9"  rx="1"/>
+        <rect x="1380" y="580" width="8"  height="8"  rx="1"/>
+      </g>
+
+      <!-- red corner bracket — top right -->
+      <g stroke="#fb5130" stroke-opacity="0.2" stroke-width="1.2" fill="none">
+        <polyline points="1390,16 1424,16 1424,60"/>
+        <polyline points="1340,16 1368,16"/>
+      </g>
+      <!-- red corner bracket — bottom left -->
+      <g stroke="#fb5130" stroke-opacity="0.15" stroke-width="1.2" fill="none">
+        <polyline points="16,884 16,850 52,850"/>
+        <polyline points="16,800 16,828"/>
+      </g>
+
+      <!-- subtle scanline band across mid-hero -->
+      <rect x="0" y="380" width="1440" height="1" fill="#fb5130" fill-opacity="0.04"/>
+    </svg>
+  </div>
+
+  <!-- ── CONTENT ── -->
   <div class="container">
     <div class="hero-inner">
+      <div class="hero-grid">
 
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Available for new projects — open to contracts
-      </div>
+        <!-- LEFT: text -->
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Available for new projects — open to contracts
+          </div>
 
-      <h1 class="hero-headline">
-        Senior<br>
-        <span class="line2">Full-Stack Web</span>
-        <span class="line3">Specialist<span class="accent">*</span></span>
-      </h1>
+          <h1 class="hero-headline">
+            Senior<br>
+            <span class="line2">Full-Stack Web</span>
+            <span class="line3">Specialist<span class="accent">*</span></span>
+          </h1>
 
-      <p class="hero-desc">
-        Backend engineer building scalable SaaS platforms, API systems, automation workflows, and production-ready architecture. Clean code. Secure integrations. Built to survive growth.
-      </p>
+          <p class="hero-desc">
+            Backend engineer building scalable SaaS platforms, API systems, automation workflows, and production-ready architecture. Clean code. Secure integrations. Built to survive growth.
+          </p>
 
-      <div class="hero-pills">
-        <span class="hero-pill">automation-first</span>
-        <span class="hero-pill">secure_backend</span>
-        <span class="hero-pill">cloud-ready</span>
-        <span class="hero-pill">high-performance_APIs</span>
-        <span class="hero-pill">multi-tenant_SaaS</span>
-      </div>
+          <div class="hero-pills">
+            <span class="hero-pill">automation-first</span>
+            <span class="hero-pill">secure_backend</span>
+            <span class="hero-pill">cloud-ready</span>
+            <span class="hero-pill">high-performance_APIs</span>
+            <span class="hero-pill">multi-tenant_SaaS</span>
+          </div>
 
-      <div class="hero-actions">
-        <a href="#services" class="btn-lg btn-primary">// see what I build</a>
-        <a href="#contact"  class="btn-lg btn-ghost">let's talk →</a>
-      </div>
-
-      <div class="hero-terminal">
-        <div class="term-bar">
-          <div class="term-dot td-r"></div>
-          <div class="term-dot td-y"></div>
-          <div class="term-dot td-g"></div>
-          <div class="term-title">bash — wal3fo@prod:~</div>
+          <div class="hero-actions">
+            <a href="#services" class="btn-lg btn-primary">// see what I build</a>
+            <a href="#contact"  class="btn-lg btn-ghost">let's talk →</a>
+          </div>
         </div>
-        <div class="term-body">
-          <div class="t-dim"># Laravel Systems Engineer — Production Stack</div>
-          <div><span class="t-g">~</span> <span class="t-w">php artisan engineer:status</span></div>
-          <div class="t-dim">⟩ Resolving profile...</div>
-          <div class="t-g">✓  Laravel 12  ·  PHP 8.3  ·  PostgreSQL  ·  Redis</div>
-          <div class="t-g">✓  API-first  ·  Multi-tenant RBAC  ·  Automation pipelines</div>
-          <div class="t-g">✓  Docker  ·  Cloud-ready  ·  Webhook systems</div>
-          <div class="t-r">🔴 STATUS: open to new projects</div>
-          <div>&nbsp;</div>
-          <div><span class="t-g">~</span> <span class="t-dim">_</span><span class="cursor"></span></div>
-        </div>
-      </div>
 
+        <!-- RIGHT: terminal -->
+        <div class="hero-terminal">
+          <div class="term-bar">
+            <div class="term-dot td-r"></div>
+            <div class="term-dot td-y"></div>
+            <div class="term-dot td-g"></div>
+            <div class="term-title">bash — wal3fo@prod:~</div>
+          </div>
+          <div class="term-body">
+            <div class="t-dim"># Laravel Systems Engineer — Production Stack</div>
+            <div><span class="t-g">~</span> <span class="t-w">php artisan engineer:status</span></div>
+            <div class="t-dim">⟩ Resolving profile...</div>
+            <div class="t-g">✓  Laravel 12  ·  PHP 8.3  ·  PostgreSQL  ·  Redis</div>
+            <div class="t-g">✓  API-first  ·  Multi-tenant RBAC  ·  Automation pipelines</div>
+            <div class="t-g">✓  Docker  ·  Cloud-ready  ·  Webhook systems</div>
+            <div class="t-r">🔴 STATUS: open to new projects</div>
+            <div>&nbsp;</div>
+            <div><span class="t-g">~</span> <span class="t-dim">_</span><span class="cursor"></span></div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
 </section>
