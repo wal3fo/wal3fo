@@ -1,67 +1,21 @@
-# ==================================================
-# Qimtek CRM - Robots.txt (2026 Hardened Version)
-# ==================================================
+# wal3.foo — robots.txt
+# Public sitemap for search engines
+Sitemap: https://wal3.foo/sitemap.xml
 
-# Block aggressive offline downloaders
-User-agent: HTTrack
-Disallow: /
+# --- Major search engines: allow public content ---
+User-agent: Googlebot
+Allow: /
 
-User-agent: WinHTTrack
-Disallow: /
+User-agent: Bingbot
+Allow: /
 
-User-agent: WebCopier
-Disallow: /
+User-agent: Slurp
+Allow: /
 
-User-agent: WebsiteExtractor
-Disallow: /
+User-agent: DuckDuckBot
+Allow: /
 
-User-agent: Offline Explorer
-Disallow: /
-
-User-agent: Teleport
-Disallow: /
-
-User-agent: WebZIP
-Disallow: /
-
-User-agent: WebReaper
-Disallow: /
-
-User-agent: WebWhacker
-Disallow: /
-
-User-agent: SurfOffline
-Disallow: /
-
-# Block command-line scrapers
-User-agent: wget
-Disallow: /
-
-User-agent: curl
-Disallow: /
-
-User-agent: HTTPie
-Disallow: /
-
-User-agent: python-requests
-Disallow: /
-
-User-agent: libwww-perl
-Disallow: /
-
-User-agent: Scrapy
-Disallow: /
-
-User-agent: Go-http-client
-Disallow: /
-
-User-agent: Java
-Disallow: /
-
-User-agent: axios
-Disallow: /
-
-# Block AI crawlers (2026 updated list)
+# --- AI / LLM training crawlers (advisory; blocks training, not search indexing) ---
 User-agent: GPTBot
 Disallow: /
 
@@ -104,7 +58,65 @@ Disallow: /
 User-agent: PetalBot
 Disallow: /
 
-# Block SEO analysis crawlers (optional)
+# --- Aggressive offline downloaders / CLI scrapers (advisory) ---
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WinHTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: WebsiteExtractor
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: WebReaper
+Disallow: /
+
+User-agent: WebWhacker
+Disallow: /
+
+User-agent: SurfOffline
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
+User-agent: curl
+Disallow: /
+
+User-agent: HTTPie
+Disallow: /
+
+User-agent: python-requests
+Disallow: /
+
+User-agent: libwww-perl
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: Go-http-client
+Disallow: /
+
+User-agent: Java
+Disallow: /
+
+User-agent: axios
+Disallow: /
+
+# --- SEO / link-analysis crawlers (optional) ---
 User-agent: AhrefsBot
 Disallow: /
 
@@ -123,7 +135,7 @@ Disallow: /
 User-agent: Screaming Frog SEO Spider
 Disallow: /
 
-# Block archive services
+# --- Archive services ---
 User-agent: ia_archiver
 Disallow: /
 
@@ -133,26 +145,7 @@ Disallow: /
 User-agent: Wayback
 Disallow: /
 
-# ======================================
-# Allow major search engines (optional)
-# ======================================
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-# ======================================
-# Protect sensitive paths
-# ======================================
-
+# --- All other bots: disallow private/utility paths only ---
 User-agent: *
 Disallow: /admin/
 Disallow: /dashboard/
@@ -165,11 +158,11 @@ Disallow: /vendor/
 Disallow: /config/
 Disallow: /.env
 Disallow: /.git
+Disallow: /.github/
 Disallow: /composer.json
 Disallow: /composer.lock
+Disallow: /package.json
+Disallow: /package-lock.json
 
-# Optional crawl delay (respected only by some bots)
+# Optional crawl delay (honored by some bots only)
 Crawl-delay: 10
-
-# Sitemap
-# Sitemap: https://yourdomain.com/sitemap.xml
