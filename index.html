@@ -77,6 +77,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()" />
@@ -85,6 +89,12 @@
   <link rel="stylesheet" href="./assets/css/portfolio.css" />
 </head>
 <body>
+
+<div class="announcement">
+  <div class="container">
+    Available for new backend &amp; SaaS contracts — Q1/Q2 2026 <a href="#contact">• Let's talk →</a>
+  </div>
+</div>
 
 <!-- ══ NAV ══ -->
 <nav>
@@ -182,20 +192,18 @@
         <div class="about-quote-text">
           "Build the system.<br>Secure the <span class="hi">edges.</span><br>Keep it fast."
         </div>
-      </div>
-      <div class="about-cell">
         <div class="about-body">
           <p>I'm a senior <strong style="color:var(--text);">Laravel / PHP engineer</strong> focused on production-grade web systems, automation-heavy workflows, and API-first backend architecture.</p>
           <p>I turn business requirements into stable platforms: multi-tenant SaaS apps, dashboards, RBAC systems, webhook pipelines, queue workers, integrations, and scalable backend services.</p>
           <p>Reliability. Maintainability. Performance. Secure delivery — platforms built fast and built to survive growth.</p>
         </div>
       </div>
-    </div>
-    <div class="stats-grid rev">
-      <div class="stat-cell"><div class="stat-num">12+</div><div class="stat-label">technologies in production</div></div>
-      <div class="stat-cell"><div class="stat-num">3</div><div class="stat-label">open-source tools shipped</div></div>
-      <div class="stat-cell"><div class="stat-num">API</div><div class="stat-label">integration-first mindset</div></div>
-      <div class="stat-cell"><div class="stat-num">∞</div><div class="stat-label">commitment to quality</div></div>
+      <div class="stats-grid">
+        <div class="stat-cell"><div class="stat-num">12+</div><div class="stat-label">technologies in production</div></div>
+        <div class="stat-cell"><div class="stat-num">3</div><div class="stat-label">open-source tools shipped</div></div>
+        <div class="stat-cell"><div class="stat-num">API</div><div class="stat-label">integration-first mindset</div></div>
+        <div class="stat-cell"><div class="stat-num">∞</div><div class="stat-label">commitment to quality</div></div>
+      </div>
     </div>
   </div>
   <div style="height:80px;"></div>
@@ -271,8 +279,14 @@
       <h2 class="sec-title">Technologies<br><span class="dim">& expertise.</span></h2>
       <p class="sec-sub">Practical tools for serious backend products — not demos.</p>
     </div>
+    <div class="stack-tabs" role="tablist" aria-label="Technology categories">
+      <button class="stack-tab active" type="button" role="tab" aria-selected="true" data-stack-tab="0">Backend</button>
+      <button class="stack-tab" type="button" role="tab" aria-selected="false" data-stack-tab="1">Data &amp; Perf</button>
+      <button class="stack-tab" type="button" role="tab" aria-selected="false" data-stack-tab="2">Integrations</button>
+      <button class="stack-tab" type="button" role="tab" aria-selected="false" data-stack-tab="3">Cloud &amp; Delivery</button>
+    </div>
     <div class="stack-grid rev">
-      <div class="stack-cell">
+      <div class="stack-cell active" role="tabpanel" data-stack-panel="0">
         <div class="stack-cell-title">backend</div>
         <div class="stack-list">
           <span class="stack-item">PHP 8.3+</span>
@@ -283,7 +297,7 @@
           <span class="stack-item">API-first architecture</span>
         </div>
       </div>
-      <div class="stack-cell">
+      <div class="stack-cell" role="tabpanel" data-stack-panel="1">
         <div class="stack-cell-title">data &amp; perf</div>
         <div class="stack-list">
           <span class="stack-item">PostgreSQL</span>
@@ -294,7 +308,7 @@
           <span class="stack-item">Large dataset handling</span>
         </div>
       </div>
-      <div class="stack-cell">
+      <div class="stack-cell" role="tabpanel" data-stack-panel="2">
         <div class="stack-cell-title">integrations</div>
         <div class="stack-list">
           <span class="stack-item">WhatsApp Business API</span>
@@ -305,7 +319,7 @@
           <span class="stack-item">Third-party abstraction</span>
         </div>
       </div>
-      <div class="stack-cell">
+      <div class="stack-cell" role="tabpanel" data-stack-panel="3">
         <div class="stack-cell-title">cloud &amp; delivery</div>
         <div class="stack-list">
           <span class="stack-item">Docker</span>
@@ -725,6 +739,25 @@ secs.forEach(s=>new IntersectionObserver(entries=>{
   menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
   window.addEventListener('resize',()=>{if(window.innerWidth>820)closeMenu();});
+})();
+
+/* ═══════════════════════════════════════════════
+   STACK TABS
+═══════════════════════════════════════════════ */
+(function(){
+  const tabs=document.querySelectorAll('.stack-tab');
+  const panels=document.querySelectorAll('.stack-cell');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      const index=tab.dataset.stackTab;
+      tabs.forEach(item=>{
+        const active=item===tab;
+        item.classList.toggle('active',active);
+        item.setAttribute('aria-selected',String(active));
+      });
+      panels.forEach(panel=>panel.classList.toggle('active',panel.dataset.stackPanel===index));
+    });
+  });
 })();
 </script>
 </body>
